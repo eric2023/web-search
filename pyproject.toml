@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "web-search"
+version = "0.1.0"
+description = "网络搜索与网页内容提取模块，支持动态页面渲染与并行抓取"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "duckduckgo-search>=6.0.0",
+    "trafilatura>=1.8.0",
+    "playwright>=1.40.0",
+    "httpx>=0.25.0",
+]
+
+[project.optional-dependencies]
+service = ["fastapi>=0.110.0", "uvicorn[standard]>=0.29.0"]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-httpx>=0.30.0",
+    "httpx>=0.25.0",
+    "respx>=0.21.0",
+]
+
+[project.scripts]
+web-search-server = "web_search.service:main"
+
+[tool.setuptools.packages.find]
+include = ["web_search*"]
